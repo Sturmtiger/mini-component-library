@@ -1,4 +1,3 @@
-import React from "react";
 import styled from "styled-components";
 
 import { COLORS } from "../../constants";
@@ -14,9 +13,9 @@ const Select = ({ label, value, onChange, children }) => {
         {children}
       </SelectWrapper>
       <CustomSelect>
-        <span>{displayedValue}</span>
+        {displayedValue}
+        <ChevronDownIcon />
       </CustomSelect>
-      <ChevronDownIcon />
     </Wrapper>
   );
 };
@@ -65,10 +64,6 @@ const ChevronDownIconWrapper = styled.div`
   // Preserve the contained icon's height.
   // Otherwise, position props (top/bottom) will stratch the wrapper.
   height: min-content;
-
-  ${SelectWrapper}:hover ~ & {
-    color: ${COLORS.black};
-  }
 `;
 
 export default Select;
