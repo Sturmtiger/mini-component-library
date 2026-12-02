@@ -29,7 +29,6 @@ const ChevronDownIcon = () => (
 const Wrapper = styled.div`
   position: relative;
   width: fit-content;
-  color: ${COLORS.gray700};
 `;
 
 const SelectWrapper = styled.select`
@@ -39,9 +38,11 @@ const SelectWrapper = styled.select`
 `;
 
 const CustomSelect = styled.div`
+  color: ${COLORS.gray700};
+  background-color: ${COLORS.transparentGray15};
+  font-size: ${16 / 16}rem;
   width: fit-content;
   padding: 12px 52px 12px 16px;
-  background-color: ${COLORS.transparentGray15};
   border-radius: 8px;
 
   ${SelectWrapper}:hover + & {
