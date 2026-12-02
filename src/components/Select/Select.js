@@ -50,7 +50,11 @@ const CustomSelect = styled.div`
   }
 
   ${NativeSelect}:focus + & {
-    outline-style: auto;
+    // Fallback option, in case "-webkit-focus-ring-color" is not supporsed by
+    // the browser.
+    outline: 1px dotted #212121;
+    // Default outline.
+    outline: auto 1px -webkit-focus-ring-color;
   }
 `;
 
