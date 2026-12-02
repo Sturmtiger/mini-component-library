@@ -9,9 +9,9 @@ const Select = ({ label, value, onChange, children }) => {
 
   return (
     <Wrapper>
-      <SelectWrapper value={value} onChange={onChange}>
+      <NativeSelect value={value} onChange={onChange}>
         {children}
-      </SelectWrapper>
+      </NativeSelect>
       <CustomSelect>
         {displayedValue}
         <ChevronDownIcon />
@@ -31,7 +31,7 @@ const Wrapper = styled.div`
   width: fit-content;
 `;
 
-const SelectWrapper = styled.select`
+const NativeSelect = styled.select`
   opacity: 0;
   position: absolute;
   inset: 0;
@@ -45,11 +45,11 @@ const CustomSelect = styled.div`
   padding: 12px 52px 12px 16px;
   border-radius: 8px;
 
-  ${SelectWrapper}:hover + & {
+  ${NativeSelect}:hover + & {
     color: ${COLORS.black};
   }
 
-  ${SelectWrapper}:focus + & {
+  ${NativeSelect}:focus + & {
     outline-style: auto;
   }
 `;
@@ -65,6 +65,10 @@ const ChevronDownIconWrapper = styled.div`
   // Preserve the contained icon's height.
   // Otherwise, position props (top/bottom) will stratch the wrapper.
   height: min-content;
+
+  // A neat alternative to using z-index. Disable pointer events instead
+  // of tinkering with z-index to set the native select on top.
+  pointer-events: none;
 `;
 
 export default Select;
