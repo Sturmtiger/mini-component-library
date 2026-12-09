@@ -6,57 +6,36 @@ import { COLORS } from "../../constants";
 import Icon from "../Icon";
 import VisuallyHidden from "../VisuallyHidden";
 
-const SIZES = {
-  small: {
-    iconSize: 16,
-    iconWidth: 1,
-    height: "24px",
-    paddingLeft: "24px",
-    borderWidth: "1px",
-    fontSize: 14 / 16 + "rem",
-  },
-  large: {
-    iconSize: 24,
-    iconWidth: 2,
-    height: "36px",
-    paddingLeft: "36px",
-    borderWidth: "2px",
-    fontSize: 21 / 16 + "rem",
-  },
-};
-
-const IconInput = ({ label, icon, width = 250, size, placeholder }) => {
-  const styles = SIZES[size];
+const IconInput = ({ label, icon, width = 250, size, ...delegated }) => {
+  const iconSize = size === "small" ? 16 : 24;
+  const iconThickness = size === "small" ? 1 : 2;
+  const InputComponent = size === "small" ? SmallInput : LargeInput;
 
   return (
-    <>
-      <VisuallyHidden>
-        <label for="icon-input">{label}</label>
-      </VisuallyHidden>
-      <Wrapper
-        style={{
-          "--height": styles.height,
-          "--width": width + "px",
-          "--border-width": styles.borderWidth,
-          "--font-size": styles.fontSize,
-        }}
-      >
-        <IconWrapper>
-          <Icon
-            id={icon}
-            size={styles.iconSize}
-            strokeWidth={styles.iconWidth}
-          />
-        </IconWrapper>
-        <InputWrapper
-          id="icon-input"
-          style={{ "--padding-left": styles.paddingLeft }}
-          placeholder={placeholder}
-        />
-      </Wrapper>
-    </>
+    <Wrapper
+      style={{
+        "--width": width + "px",
+      }}
+    >
+      <VisuallyHidden>{label}</VisuallyHidden>
+      <IconWrapper>
+        <Icon id={icon} size={iconSize} strokeWidth={iconThickness} />
+      </IconWrapper>
+      <InputComponent {...delegated} />
+    </Wrapper>
   );
 };
+
+const Wrapper = styled.label`
+  display: block;
+  position: relative;
+  width: var(--width);
+  color: ${COLORS.gray700};
+
+  &:hover {
+    color: ${COLORS.black};
+  }
+`;
 
 const IconWrapper = styled.div`
   position: absolute;
@@ -66,24 +45,19 @@ const IconWrapper = styled.div`
   margin-top: auto;
   margin-bottom: auto;
   height: fit-content;
-  // The input underneath must be accessible
-  pointer-events: none;
 `;
 
-const InputWrapper = styled.input`
+const BaseInput = styled.input`
   // Disable default styles
   appearance: none;
   border: none;
-  outline: none;
 
   font-family: "Roboto", sans-serif;
-  font-size: var(--font-size);
   font-weight: 700;
   color: inherit;
   background: transparent;
   width: 100%;
-  height: 100%;
-  padding-left: var(--padding-left);
+  outline-offset: 3px;
 
   &::placeholder {
     font-weight: 400;
@@ -91,25 +65,18 @@ const InputWrapper = styled.input`
   }
 `;
 
-const Wrapper = styled.div`
-  position: relative;
-  width: var(--width);
-  height: var(--height);
-  border-bottom: var(--border-width) solid ${COLORS.black};
-  color: ${COLORS.gray700};
+const SmallInput = styled(BaseInput)`
+  font-size: ${14 / 16}rem;
+  height: ${24 / 16}rem;
+  padding-left: 24px;
+  border-bottom: 1px solid ${COLORS.black};
+`;
 
-  &:has(${InputWrapper}:focus) {
-    outline-offset: 3px;
-    // Fallback option, in case "-webkit-focus-ring-color" is not supporsed by
-    // the browser.
-    outline: 1px dotted #212121;
-    // Default outline.
-    outline: auto 1px -webkit-focus-ring-color;
-  }
-
-  &:hover {
-    color: ${COLORS.black};
-  }
+const LargeInput = styled(BaseInput)`
+  font-size: ${21 / 16}rem;
+  height: ${36 / 16}rem;
+  padding-left: 36px;
+  border-bottom: 2px solid ${COLORS.black};
 `;
 
 export default IconInput;
